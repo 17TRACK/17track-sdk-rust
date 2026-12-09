@@ -1,0 +1,10 @@
+#![allow(dead_code, unused_imports)]
+
+/// A Client bound to a mock base URL (override with TEST_API_BASE_URL).
+pub fn build_client() -> api17track::Client {
+    let base_url = std::env::var("TEST_API_BASE_URL").unwrap_or_else(|_| "http://localhost:4010".to_string());
+    api17track::Client::builder()
+        .api_key("My API Key")
+        .base_url(base_url)
+        .build()
+}
