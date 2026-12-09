@@ -1,0 +1,26 @@
+[package]
+name = "api17track"
+version = "1.0.0"
+edition = "2021"
+description = "Official 17TRACK Tracking API v1.0 SDK supporting 3,645+ global carriers."
+license = "MIT"
+homepage = "https://www.17track.net"
+documentation = "https://api.17track.net/en/doc"
+repository = "https://github.com/17TRACK/17track-sdk-rust"
+readme = "README.md"
+keywords = ["17track", "tracking", "logistics", "shipment", "sdk"]
+categories = ["api-bindings", "asynchronous"]
+
+[lib]
+doctest = false
+
+[dependencies]
+reqwest = { version = "0.12", default-features = false, features = ["json", "multipart", "rustls-tls"] }
+tokio = { version = "1", features = ["time"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "1"
+uuid = { version = "1", features = ["v4"] }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
